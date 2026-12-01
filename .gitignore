@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.claude/
+
+node_modules/
+.next/
+out/
+next-env.d.ts
+
+# собираются скриптом scripts/sync-data.mjs из ml/site_data
+generated/
+public/data/
+public/files/
