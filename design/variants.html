@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Варианты оформления</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: #fff; color: #1a1a1a; font: 14px/1.5 system-ui, sans-serif; }
+button { font: inherit; color: inherit; }
+
+/* ---------- переключатель вариантов (вне макета) ---------- */
+.picker {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 16px; background: #fff; border-bottom: 1px solid #e4e4e4;
+}
+.picker-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.picker-tab {
+  display: grid; text-align: left; gap: 1px;
+  padding: 7px 12px; border: 1px solid #dcdcdc; border-radius: 8px; background: #fff; cursor: pointer;
+}
+.picker-tab b { font-weight: 600; }
+.picker-tab small { color: #6b6b6b; font-size: 12px; }
+.picker-tab[aria-selected="true"] { border-color: #1a1a1a; box-shadow: inset 0 0 0 1px #1a1a1a; }
+.picker-note { color: #6b6b6b; font-size: 12px; margin-left: auto; }
+.replay { padding: 8px 14px; border: 0; border-radius: 8px; background: #1a1a1a; color: #fff; cursor: pointer; }
+.picker button:focus-visible { outline: 2px solid #2b6cff; outline-offset: 2px; }
+
+/* ---------- макет ---------- */
+.app {
+  --label: 108px; --val: 52px; --gap: 12px;
+  display: grid; grid-template-columns: 224px minmax(0, 1fr);
+  min-height: calc(100vh - 62px);
+  background: var(--bg); color: var(--ink); font-family: var(--f-ui);
+  font-size: 14px; line-height: 1.5;
+  transition: background-color .3s, color .3s;
+}
+.app a { color: inherit; text-decoration: none; }
+.app :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums lining-nums; }
+
+.side { display: flex; flex-direction: column; gap: 28px; padding: 22px 14px; background: var(--side-bg); border-right: 1px solid var(--side-line); }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+.brand svg { flex: none; }
+.brand strong { display: block; font-weight: 600; font-size: 15px; line-height: 1.2; font-family: var(--f-head); }
+.brand small { display: block; color: var(--muted); font-size: 12px; }
+
+.menu { position: relative; display: grid; gap: 2px; counter-reset: step; }
+.menu a {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: var(--r-item); color: var(--muted);
+  transition: color .25s;
+}
+.menu a:hover { color: var(--ink); }
+.menu a.is-active { color: var(--pill-ink); }
+.menu-pill {
+  position: absolute; left: 0; right: 0; top: 0; height: 38px;
+  border-radius: var(--r-item); background: var(--pill-bg);
+  transition: transform .42s cubic-bezier(.3, .8, .2, 1), height .42s;
+}
+.lang { margin-top: auto; display: flex; gap: 4px; padding: 0 8px; }
+.lang button { padding: 4px 8px; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; font-size: 13px; font-family: var(--f-ui); }
+.lang button[aria-pressed="true"] { border-color: var(--line-strong); color: var(--ink); }
+
+.main { padding: 30px 36px 48px; max-width: 1180px; }
+.page-head h1 { margin: 0; font: var(--h1-weight) 32px/1.15 var(--f-head); letter-spacing: var(--h1-track); }
+.page-head p { margin: 8px 0 0; color: var(--muted); max-width: 60ch; }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 26px; }
+.kpi { display: grid; align-content: start; gap: 2px; padding: 16px 20px 18px; min-width: 0; }
+.kpi-label { color: var(--muted); font-size: 13px; }
+.kpi strong { font-size: 34px; line-height: 1.15; font-weight: var(--num-weight); letter-spacing: var(--num-track); white-space: nowrap; color: var(--kpi-ink); }
+.kpi-note { color: var(--muted); font-size: 13px; }
+.kpi-churn strong { color: var(--risk-ink); }
+
+.panels {
+  display: grid; gap: 16px; margin-top: 16px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: "contract risk" "tenure risk";
+}
+.panel { min-width: 0; padding: 18px 20px 20px; background: var(--surface); border: 1px solid var(--panel-line); border-radius: var(--r-panel); }
+.panel h2 { margin: 0; font: 600 15px/1.3 var(--f-head); }
+.panel .sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.p-contract { grid-area: contract; }
+.p-tenure { grid-area: tenure; }
+.p-risk { grid-area: risk; display: flex; flex-direction: column; }
+
+/* горизонтальные столбики */
+.hbars { position: relative; display: grid; gap: 12px; margin-top: 20px; padding-top: 20px; }
+.hbar { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) var(--val); gap: var(--gap); align-items: center; }
+.hbar-name { color: var(--ink-2); font-size: 13px; }
+.track { height: var(--bar-h); border-radius: var(--r-bar); background: var(--track); overflow: hidden; }
+.fill { display: block; height: 100%; width: calc(var(--v) / 60 * 100%); border-radius: var(--r-bar); background: var(--fill); transform-origin: left center; }
+.hbar-val { text-align: right; font-size: 14px; }
+.avg {
+  position: absolute; top: 0; bottom: -4px;
+  left: calc(var(--label) + var(--gap) + (100% - var(--label) - var(--val) - 2 * var(--gap)) * 26.5 / 60);
+  border-left: 1px dashed var(--avg); pointer-events: none;
+}
+.avg span { position: absolute; top: -2px; left: 6px; white-space: nowrap; font-size: 12px; color: var(--muted); }
+
+/* вертикальные столбики */
+.vchart { margin-top: 20px; }
+.vplot { position: relative; height: 150px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; align-items: end; border-bottom: 1px solid var(--line-strong); }
+.vcol { position: relative; z-index: 1; height: calc(var(--v) / 60 * 100%); }
+.vfill { display: block; height: 100%; border-radius: var(--r-bar) var(--r-bar) 0 0; background: var(--fill); transform-origin: center bottom; }
+.vval { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); padding: 0 4px; background: var(--surface); white-space: nowrap; font-size: 13px; }
+.vavg { position: absolute; left: 0; right: 0; bottom: calc(26.5 / 60 * 100%); border-top: 1px dashed var(--avg); pointer-events: none; }
+.vlabels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 6px; text-align: center; color: var(--muted); font-size: 12px; }
+.vcaption { margin: 6px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+
+/* уровни риска */
+.bands { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.band { display: grid; grid-template-columns: 26px 70px minmax(0, 1fr) 52px; gap: 10px; align-items: center; }
+.band-range { font-size: 13px; color: var(--ink-2); }
+.band .track { height: 10px; }
+.band .fill { width: max(3px, calc(var(--n) / 3381 * 100%)); background: var(--fill); opacity: var(--lvl-o); }
+.band-count { text-align: right; font-size: 14px; }
+.sig rect { fill: var(--sig-off); }
+.sig rect.on { fill: var(--risk); }
+.swatch { width: 12px; height: 12px; border-radius: 3px; background: var(--fill); opacity: var(--lvl-o); justify-self: center; }
+.risk-foot { margin: 16px 0 0; color: var(--ink-2); max-width: 52ch; }
+.risk-foot strong { font-weight: 600; }
+.profile { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--panel-line); }
+.risk-foot + .profile { margin-top: 18px; }
+.profile h3 { margin: 0; font: 600 14px/1.3 var(--f-head); }
+.prows { display: grid; gap: 9px; margin-top: 14px; }
+.prow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 140px) 40px; gap: 12px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.prow > .num { text-align: right; color: var(--ink); font-size: 14px; }
+.prow .track { position: relative; height: 8px; overflow: visible; }
+.prow .fill { width: calc(var(--p) * 1%); }
+.tick { position: absolute; top: -4px; bottom: -4px; left: calc(var(--b) * 1%); width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
+
+.mark { position: relative; display: inline-block; }
+.mark::before { content: none; }
+
+/* ================= А. Сигнал ================= */
+.app[data-theme="signal"] {
+  --bg: #eef1f4; --surface: #fff; --side-bg: #fff; --side-line: #dfe4ea;
+  --ink: #16202a; --ink-2: #2f3b47; --muted: #5d6a77; --line-strong: #cfd6de; --panel-line: #e3e8ed;
+  --kpi-ink: #16202a; --risk: #e4572e; --risk-ink: #d2461e; --fill: #e4572e; --track: #eef1f4; --avg: #16202a;
+  --sig-off: #dde3e9; --pill-bg: #16202a; --pill-ink: #fff; --focus: #e4572e;
+  --f-ui: "Onest", system-ui, sans-serif; --f-head: var(--f-ui); --f-num: var(--f-ui);
+  --h1-weight: 700; --h1-track: -0.02em; --num-weight: 600; --num-track: -0.025em;
+  --r-item: 10px; --r-panel: 14px; --r-bar: 4px; --bar-h: 16px;
+}
+.app[data-theme="signal"] .kpis { background: #fff; border: 1px solid var(--panel-line); border-radius: 14px; }
+.app[data-theme="signal"] .kpi + .kpi { border-left: 1px solid var(--panel-line); }
+.app[data-theme="signal"] .swatch { display: none; }
+
+/* ================= Б. Миллиметровка ================= */
+.app[data-theme="grid"] {
+  --bg: #f8fafb; --surface: #fff; --side-bg: transparent; --side-line: #c9d4de;
+  --ink: #1c2b4b; --ink-2: #33415e; --muted: #5c6a80; --line-strong: #9fb0c2; --panel-line: #b9c6d3;
+  --kpi-ink: #1c2b4b; --risk: #c8372d; --risk-ink: #1c2b4b; --avg: #1c2b4b; --track: transparent;
+  --fill: repeating-linear-gradient(-45deg, #c8372d 0 1.5px, rgba(200, 55, 45, .12) 1.5px 5px);
+  --pill-bg: transparent; --pill-ink: #1c2b4b; --focus: #1c2b4b;
+  --f-ui: "Golos Text", system-ui, sans-serif; --f-head: "Literata", Georgia, serif; --f-num: "Literata", Georgia, serif;
+  --h1-weight: 600; --h1-track: -0.01em; --num-weight: 600; --num-track: -0.01em;
+  --r-item: 2px; --r-panel: 4px; --r-bar: 0; --bar-h: 16px;
+  background-image:
+    linear-gradient(#e2e9ef 1px, transparent 1px), linear-gradient(90deg, #e2e9ef 1px, transparent 1px),
+    linear-gradient(#eef3f6 1px, transparent 1px), linear-gradient(90deg, #eef3f6 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+}
+.app[data-theme="grid"] .menu a:not(:first-of-type)::before {
+  counter-increment: step; content: counter(step);
+  width: 1.4em; color: var(--muted); font-family: var(--f-num); font-size: 13px;
+}
+.app[data-theme="grid"] .menu a:first-of-type { padding-left: calc(10px + 1.4em + 10px); }
+.app[data-theme="grid"] .menu a.is-active { font-weight: 600; }
+.app[data-theme="grid"] .menu-pill { left: 0; right: auto; width: 3px; background: #1c2b4b; }
+.app[data-theme="grid"] .kpi { background: #fff; border: 1px solid var(--panel-line); border-radius: 4px; }
+.app[data-theme="grid"] .kpis { gap: 12px; }
+.app[data-theme="grid"] .fill, .app[data-theme="grid"] .vfill { box-shadow: inset 0 0 0 1px #c8372d; }
+.app[data-theme="grid"] .track { border-bottom: 1px solid #9fb0c2; }
+.app[data-theme="grid"] .band .fill { opacity: 1; }
+.app[data-theme="grid"] .sig { display: none; }
+.app[data-theme="grid"] .swatch { border-radius: 50%; background: #c8372d; }
+.app[data-theme="grid"] .mark::before {
+  content: ""; position: absolute; z-index: -1; left: -4px; right: -4px; top: 18%; bottom: 8%;
+  background: #ffe27a; border-radius: 3px 6px 4px 7px; transform-origin: left center;
+}
+.app[data-theme="grid"] .kpi .mark, .app[data-theme="grid"] .risk-foot .mark { isolation: isolate; }
+
+/* ================= В. Диспетчерская ================= */
+.app[data-theme="night"] {
+  --bg: #0d1922; --surface: #12222f; --side-bg: #0f1d28; --side-line: #1d3242;
+  --ink: #dbe6ec; --ink-2: #b7c7d1; --muted: #7f97a8; --line-strong: #2c4659; --panel-line: #1f3546;
+  --kpi-ink: #dbe6ec; --risk: #f2a93b; --risk-ink: #f2a93b; --fill: #f2a93b; --track: #1a2e3d; --avg: #7f97a8;
+  --sig-off: #22394b; --pill-bg: #1a2f3f; --pill-ink: #f2a93b; --focus: #f2a93b;
+  --f-ui: "IBM Plex Sans", system-ui, sans-serif; --f-head: var(--f-ui); --f-num: "IBM Plex Sans Condensed", "IBM Plex Sans", sans-serif;
+  --h1-weight: 600; --h1-track: -0.01em; --num-weight: 600; --num-track: 0;
+  --r-item: 6px; --r-panel: 8px; --r-bar: 2px; --bar-h: 12px;
+}
+.app[data-theme="night"] .kpis { gap: 12px; }
+.app[data-theme="night"] .kpi { background: var(--surface); border: 1px solid var(--panel-line); border-radius: 8px; }
+.app[data-theme="night"] .kpi strong { font-size: 38px; }
+.app[data-theme="night"] .menu-pill { box-shadow: inset 2px 0 0 #f2a93b; }
+.app[data-theme="night"] .sig { display: none; }
+
+/* ---------- адаптив ---------- */
+@media (max-width: 1100px) {
+  .panels { grid-template-columns: minmax(0, 1fr); grid-template-areas: "contract" "tenure" "risk"; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app[data-theme="signal"] .kpi + .kpi { border-left: 0; }
+  .app[data-theme="signal"] .kpi:nth-child(even) { border-left: 1px solid var(--panel-line); }
+  .app[data-theme="signal"] .kpi:nth-child(n + 3) { border-top: 1px solid var(--panel-line); }
+}
+@media (max-width: 820px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .side { flex-direction: row; align-items: center; gap: 12px; padding: 10px 16px; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--side-line); }
+  .brand small, .lang, .menu-pill { display: none; }
+  .menu { display: flex; }
+  .menu a { white-space: nowrap; }
+  .menu a.is-active { background: var(--pill-bg); }
+  .main { padding: 22px 16px 40px; }
+  .panels { grid-template-columns: minmax(0, 1fr); grid-template-areas: "contract" "tenure" "risk"; }
+  .app[data-theme] .kpi strong { font-size: 27px; }
+  .app { --label: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-pill, .app { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="picker">
+  <div class="picker-tabs" role="tablist" aria-label="Вариант оформления">
+    <button class="picker-tab" role="tab" data-theme="signal" aria-selected="true"><b>А. Сигнал</b><small>светлый, продуктовый</small></button>
+    <button class="picker-tab" role="tab" data-theme="grid" aria-selected="false"><b>Б. Миллиметровка</b><small>как тетрадь исследователя</small></button>
+    <button class="picker-tab" role="tab" data-theme="night" aria-selected="false"><b>В. Диспетчерская</b><small>тёмный</small></button>
+  </div>
+  <span class="picker-note">В макете только главная страница. Пункты меню переключаются для проверки анимации.</span>
+  <button class="replay" type="button">Повторить анимацию</button>
+</header>
+
+<div class="app" data-theme="signal">
+  <aside class="side">
+    <div class="brand" data-enter="side">
+      <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true">
+        <rect x="0" y="15" width="4.5" height="7" rx="1" fill="currentColor"/>
+        <rect x="7" y="10" width="4.5" height="12" rx="1" fill="currentColor"/>
+        <rect x="14" y="5" width="4.5" height="17" rx="1" fill="currentColor"/>
+        <rect x="21" y="0" width="4.5" height="22" rx="1" fill="var(--risk)" opacity=".9"/>
+      </svg>
+      <div><strong>Отток клиентов</strong><small>Telco Customer Churn</small></div>
+    </div>
+    <nav class="menu" aria-label="Разделы">
+      <span class="menu-pill" aria-hidden="true"></span>
+      <a href="#" class="is-active" aria-current="page" data-enter="side">Обзор</a>
+      <a href="#" data-enter="side">Данные</a>
+      <a href="#" data-enter="side">Анализ</a>
+      <a href="#" data-enter="side">Модели</a>
+      <a href="#" data-enter="side">Порог</a>
+      <a href="#" data-enter="side">Прогноз</a>
+      <a href="#" data-enter="side">Выводы</a>
+    </nav>
+    <div class="lang" data-enter="side">
+      <button type="button" aria-pressed="true">Рус</button>
+      <button type="button" aria-pressed="false">Қаз</button>
+      <button type="button" aria-pressed="false">Eng</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="page-head" data-enter="main">
+      <h1>Обзор</h1>
+      <p>7 043 клиента телеком-оператора. Модель оценивает, кто из них уйдёт и почему.</p>
+    </header>
+
+    <section class="kpis" aria-label="Главные цифры">
+      <div class="kpi" data-enter="main">
+        <span class="kpi-label">Клиентов в данных</span>
+        <strong class="num" data-count="7043">7 043</strong>
+        <span class="kpi-note">21 признак о каждом</span>
+      </div>
+      <div class="kpi kpi-churn" data-enter="main">
+        <span class="kpi-label">Ушли</span>
+        <strong class="num"><span class="mark" data-count="26.5" data-decimals="1" data-suffix="%">26,5%</span></strong>
+        <span class="kpi-note">1 869 человек</span>
+      </div>
+      <div class="kpi" data-enter="main">
+        <span class="kpi-label">Качество модели</span>
+        <strong class="num" data-count="0.848" data-decimals="3">0,848</strong>
+        <span class="kpi-note">ROC-AUC на тестовой выборке</span>
+      </div>
+      <div class="kpi" data-enter="main">
+        <span class="kpi-label">Выручка ушедших</span>
+        <strong class="num" data-count="139131" data-suffix=" $">139 131 $</strong>
+        <span class="kpi-note">в месяц, 30,5% всей выручки</span>
+      </div>
+    </section>
+
+    <section class="panels">
+      <article class="panel p-contract" data-enter="main">
+        <h2>Отток по типу договора</h2>
+        <p class="sub">Доля ушедших клиентов</p>
+        <div class="hbars">
+          <div class="avg" aria-hidden="true"><span>в среднем 26,5%</span></div>
+          <div class="hbar"><span class="hbar-name">Помесячный</span><span class="track"><span class="fill" style="--v:42.7"></span></span><span class="hbar-val num">42,7%</span></div>
+          <div class="hbar"><span class="hbar-name">На 1 год</span><span class="track"><span class="fill" style="--v:11.3"></span></span><span class="hbar-val num">11,3%</span></div>
+          <div class="hbar"><span class="hbar-name">На 2 года</span><span class="track"><span class="fill" style="--v:2.8"></span></span><span class="hbar-val num">2,8%</span></div>
+        </div>
+      </article>
+
+      <article class="panel p-tenure" data-enter="main">
+        <h2>Отток по сроку обслуживания</h2>
+        <p class="sub">Чем дольше клиент с оператором, тем реже уходит</p>
+        <div class="vchart">
+          <div class="vplot">
+            <div class="vavg" aria-hidden="true"></div>
+            <div class="vcol" style="--v:52.9"><span class="vval num">52,9%</span><span class="vfill"></span></div>
+            <div class="vcol" style="--v:35.9"><span class="vval num">35,9%</span><span class="vfill"></span></div>
+            <div class="vcol" style="--v:28.7"><span class="vval num">28,7%</span><span class="vfill"></span></div>
+            <div class="vcol" style="--v:20.4"><span class="vval num">20,4%</span><span class="vfill"></span></div>
+            <div class="vcol" style="--v:9.5"><span class="vval num">9,5%</span><span class="vfill"></span></div>
+          </div>
+          <div class="vlabels num"><span>0–6</span><span>7–12</span><span>13–24</span><span>25–48</span><span>49–72</span></div>
+          <p class="vcaption">месяцев с оператором</p>
+        </div>
+      </article>
+
+      <article class="panel p-risk" data-enter="main">
+        <h2>Кто может уйти следующим</h2>
+        <p class="sub">Оценка модели для 5 174 клиентов, которые пока остаются</p>
+        <ul class="bands">
+          <li class="band" style="--n:27; --lvl-o:1"><span class="swatch"></span><svg class="sig" data-level="5" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"></svg><span class="band-range num">80–100%</span><span class="track"><span class="fill"></span></span><span class="band-count num">27</span></li>
+          <li class="band" style="--n:240; --lvl-o:.8"><span class="swatch"></span><svg class="sig" data-level="4" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"></svg><span class="band-range num">60–80%</span><span class="track"><span class="fill"></span></span><span class="band-count num">240</span></li>
+          <li class="band" style="--n:516; --lvl-o:.6"><span class="swatch"></span><svg class="sig" data-level="3" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"></svg><span class="band-range num">40–60%</span><span class="track"><span class="fill"></span></span><span class="band-count num">516</span></li>
+          <li class="band" style="--n:1010; --lvl-o:.42"><span class="swatch"></span><svg class="sig" data-level="2" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"></svg><span class="band-range num">20–40%</span><span class="track"><span class="fill"></span></span><span class="band-count num">1 010</span></li>
+          <li class="band" style="--n:3381; --lvl-o:.26"><span class="swatch"></span><svg class="sig" data-level="1" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"></svg><span class="band-range num">0–20%</span><span class="track"><span class="fill"></span></span><span class="band-count num">3 381</span></li>
+        </ul>
+        <p class="risk-foot">Выше порога 37% — <strong class="num"><span class="mark">890 клиентов</span></strong>. Вместе они платят 68 696 $ в месяц, и им стоит предложить условия, чтобы они остались.</p>
+        <div class="profile">
+          <h3>Что общего у этих 890</h3>
+          <p class="sub">Полоса — доля среди них, черта — среди всех, кто остаётся</p>
+          <div class="prows">
+            <div class="prow" style="--p:98; --b:42.9"><span>Помесячный договор</span><span class="track"><span class="fill"></span><i class="tick"></i></span><span class="num">98%</span></div>
+            <div class="prow" style="--p:87; --b:39.4"><span>Нет онлайн-защиты</span><span class="track"><span class="fill"></span><i class="tick"></i></span><span class="num">87%</span></div>
+            <div class="prow" style="--p:74.4; --b:34.8"><span>Оптоволокно</span><span class="track"><span class="fill"></span><i class="tick"></i></span><span class="num">74%</span></div>
+            <div class="prow" style="--p:62; --b:25"><span>Оплата электронным чеком</span><span class="track"><span class="fill"></span><i class="tick"></i></span><span class="num">62%</span></div>
+            <div class="prow" style="--p:53.9; --b:22.2"><span>Первый год с оператором</span><span class="track"><span class="fill"></span><i class="tick"></i></span><span class="num">54%</span></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  const app = document.querySelector('.app');
+  const menu = app.querySelector('.menu');
+  const pill = menu.querySelector('.menu-pill');
+  const params = new URLSearchParams(location.search);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || params.has('static');
+  const ease = 'cubic-bezier(.2, .75, .25, 1)';
+  let running = [];
+  let gen = 0;
+
+  // уровни сигнала: столбики растут по высоте, горят столько, каков уровень риска
+  app.querySelectorAll('svg.sig').forEach(svg => {
+    const level = +svg.dataset.level;
+    for (let i = 0; i < 5; i++) {
+      const h = 4 + i * 3;
+      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      Object.entries({ x: i * 4.5, y: 16 - h, width: 3, height: h, rx: 0.8 }).forEach(([k, v]) => r.setAttribute(k, v));
+      if (i < level) r.classList.add('on');
+      svg.append(r);
+    }
+  });
+
+  const counters = [...app.querySelectorAll('[data-count]')];
+  counters.forEach(el => { el.dataset.final = el.textContent; });
+
+  const format = (v, d) => new Intl.NumberFormat('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d })
+    .format(v).replace(/ /g, ' ');
+
+  function countUp(el, delay, myGen) {
+    const target = +el.dataset.count;
+    const d = +(el.dataset.decimals || 0);
+    const suffix = el.dataset.suffix || '';
+    const dur = 1100;
+    let start = null;
+    el.textContent = format(0, d) + suffix;
+    const tick = now => {
+      if (myGen !== gen) return;
+      if (start === null) start = now + delay;
+      const t = Math.min(1, Math.max(0, (now - start) / dur));
+      const k = 1 - Math.pow(1 - t, 3);
+      el.textContent = t < 1 ? format(target * k, d) + suffix : el.dataset.final;
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function enterDelay(el, scope) {
+    const host = el.closest('[data-enter]');
+    return host ? +host.dataset.i : 0;
+  }
+
+  function play(scope) {
+    gen++;
+    running.forEach(a => a.cancel());
+    running = [];
+    if (reduce) { counters.forEach(el => { el.textContent = el.dataset.final; }); return; }
+    const myGen = gen;
+    const sel = scope === 'all' ? '[data-enter]' : `[data-enter="${scope}"]`;
+    const items = [...app.querySelectorAll(sel)];
+    const order = { side: 0, main: 0 };
+    items.forEach(el => {
+      const kind = el.dataset.enter;
+      const n = order[kind]++;
+      // меню и содержимое появляются одновременно, каждое своей волной
+      const delay = kind === 'side' ? 40 + n * 35 : (scope === 'main' ? 30 : 110) + n * 75;
+      el.dataset.i = delay;
+      running.push(el.animate(
+        [{ opacity: 0, filter: 'blur(8px)', transform: 'translateY(10px)' },
+         { opacity: 1, filter: 'blur(0)', transform: 'none' }],
+        { duration: 650, delay, easing: ease, fill: 'backwards' }));
+    });
+    if (scope === 'side') return;
+    app.querySelectorAll('.main [data-enter]:not([data-i])').forEach(el => { el.dataset.i = 0; });
+
+    counters.forEach(el => countUp(el, enterDelay(el) + 150, myGen));
+
+    app.querySelectorAll('.fill').forEach((el, i) => {
+      const group = el.closest('.hbars, .bands, .prows');
+      const row = [...group.querySelectorAll('.fill')].indexOf(el) + (group.classList.contains('prows') ? 6 : 0);
+      running.push(el.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+        { duration: 800, delay: enterDelay(el) + 260 + row * 90, easing: ease, fill: 'backwards' }));
+    });
+    app.querySelectorAll('.vfill').forEach((el, i) => {
+      running.push(el.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
+        { duration: 800, delay: enterDelay(el) + 260 + i * 80, easing: ease, fill: 'backwards' }));
+    });
+    app.querySelectorAll('.vval, .hbar-val, .band-count').forEach((el, i) => {
+      running.push(el.animate([{ opacity: 0 }, { opacity: 1 }],
+        { duration: 400, delay: enterDelay(el) + 700 + (i % 5) * 80, fill: 'backwards' }));
+    });
+    app.querySelectorAll('.avg, .vavg').forEach(el => {
+      running.push(el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: enterDelay(el) + 1000, fill: 'backwards' }));
+    });
+
+    const theme = app.dataset.theme;
+    if (theme === 'signal') {
+      app.querySelectorAll('svg.sig').forEach(svg => {
+        svg.querySelectorAll('rect.on').forEach((r, j) => {
+          running.push(r.animate([{ opacity: 0.15 }, { opacity: 1 }],
+            { duration: 260, delay: enterDelay(svg) + 420 + j * 110, easing: 'ease-out', fill: 'backwards' }));
+        });
+      });
+    }
+    if (theme === 'grid') {
+      app.querySelectorAll('.mark').forEach(el => {
+        running.push(el.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+          { pseudoElement: '::before', duration: 520, delay: enterDelay(el) + 1150, easing: 'cubic-bezier(.5, 0, .3, 1)', fill: 'backwards' }));
+      });
+    }
+  }
+
+  function movePill(instant) {
+    const a = menu.querySelector('a.is-active');
+    if (!a) return;
+    if (instant) pill.style.transition = 'none';
+    pill.style.transform = `translateY(${a.offsetTop}px)`;
+    pill.style.height = `${a.offsetHeight}px`;
+    if (instant) { pill.offsetHeight; pill.style.transition = ''; }
+  }
+
+  menu.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    if (a.classList.contains('is-active')) return;
+    menu.querySelectorAll('a').forEach(x => { x.classList.toggle('is-active', x === a); x.removeAttribute('aria-current'); });
+    a.setAttribute('aria-current', 'page');
+    movePill(false);
+    app.querySelectorAll('[data-i]').forEach(el => delete el.dataset.i);
+    play('main');
+  });
+
+  app.querySelector('.lang').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    app.querySelectorAll('.lang button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  });
+
+  function setTheme(t) {
+    app.dataset.theme = t;
+    document.querySelectorAll('.picker-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.theme === t)));
+    requestAnimationFrame(() => movePill(true));
+    app.querySelectorAll('[data-i]').forEach(el => delete el.dataset.i);
+    play('all');
+  }
+
+  document.querySelectorAll('.picker-tab').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
+  document.querySelector('.replay').addEventListener('click', () => {
+    app.querySelectorAll('[data-i]').forEach(el => delete el.dataset.i);
+    play('all');
+  });
+  addEventListener('resize', () => movePill(true));
+
+  const start = params.get('theme');
+  const first = ['signal', 'grid', 'night'].includes(start) ? start : 'signal';
+  document.fonts.ready.then(() => movePill(true));
+  setTheme(first);
+})();
+</script>
+</body>
+</html>
