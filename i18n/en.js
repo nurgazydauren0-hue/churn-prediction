@@ -308,7 +308,7 @@ const en = {
         site: 'Next.js, React, Motion',
         check: 'browser predictions match scikit-learn on every test customer',
       },
-      notebook: 'Download the notebook', dataset: 'IBM source data',
+      colab: 'Open in Colab', notebook: 'Download the notebook', dataset: 'IBM source data',
     },
   },
 

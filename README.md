@@ -4,6 +4,8 @@
 
 **Сайт:** https://churn-prediction-blush-one.vercel.app
 
+[![Открыть в Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nurgazydauren0-hue/churn-prediction/blob/main/ml/churn_model.ipynb)
+
 Данные — открытый набор [IBM Telco Customer Churn](https://github.com/IBM/telco-customer-churn-on-icp4d): 7 043 клиента, 21 колонка, ушли 26,5%.
 
 ## Что внутри
@@ -55,7 +57,7 @@ jupyter notebook ml/churn_model.ipynb
 
 Выполните все ячейки: ноутбук обновит `ml/site_data/`, а сайт подхватит новые файлы при следующем `npm run dev` или `npm run build`.
 
-**В Google Colab:** «Файл → Загрузить блокнот», выбрать `ml/churn_model.ipynb`, затем «Среда выполнения → Выполнить все». Датасет скачается сам. Готовые файлы будут в папке `site_data` слева, их нужно скопировать в `ml/site_data/`.
+**В Google Colab:** откройте [ноутбук в Colab](https://colab.research.google.com/github/nurgazydauren0-hue/churn-prediction/blob/main/ml/churn_model.ipynb) и выберите «Среда выполнения → Выполнить все». На предупреждение, что блокнот создан не Google, ответьте «Всё равно запустить». Датасет скачается сам. Готовые файлы появятся в папке `site_data` слева, для сайта их нужно скопировать в `ml/site_data/`. Изменения из Colab на GitHub не попадают; свою версию можно сохранить через «Файл → Сохранить копию на Диске».
 
 ## Проверка
 

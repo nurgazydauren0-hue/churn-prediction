@@ -308,7 +308,7 @@ const kk = {
         site: 'Next.js, React, Motion',
         check: 'браузердегі болжам тесттің барлық клиентінде scikit-learn-мен сәйкес келеді',
       },
-      notebook: 'Ноутбукты жүктеу', dataset: 'IBM бастапқы деректері',
+      colab: 'Colab-та ашу', notebook: 'Ноутбукты жүктеу', dataset: 'IBM бастапқы деректері',
     },
   },
 
