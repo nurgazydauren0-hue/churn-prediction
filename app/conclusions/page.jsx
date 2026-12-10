@@ -4,6 +4,7 @@ import { PageHead, Panel } from '@/components/ui';
 import { useI18n } from '@/components/i18n';
 
 const DATASET_URL = 'https://github.com/IBM/telco-customer-churn-on-icp4d';
+const REPO_URL = 'https://github.com/nurgazydauren0-hue/churn-prediction';
 const COLAB_URL = 'https://colab.research.google.com/github/nurgazydauren0-hue/churn-prediction/blob/main/ml/churn_model.ipynb';
 
 export default function ConclusionsPage() {
@@ -66,6 +67,7 @@ export default function ConclusionsPage() {
           <div className="links">
             <a className="btn btn-dark" href={COLAB_URL} target="_blank" rel="noreferrer">{t('conclusions.stack.colab')}</a>
             <a className="btn" href="/files/churn_model.ipynb" download>{t('conclusions.stack.notebook')}</a>
+            <a className="btn" href={REPO_URL} target="_blank" rel="noreferrer">{t('conclusions.stack.repo')}</a>
             <a className="btn" href={DATASET_URL} target="_blank" rel="noreferrer">{t('conclusions.stack.dataset')}</a>
           </div>
         </Panel>
