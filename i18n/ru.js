@@ -308,7 +308,7 @@ const ru = {
         site: 'Next.js, React, Motion',
         check: 'прогноз в браузере совпадает с scikit-learn на всех клиентах теста',
       },
-      colab: 'Открыть в Colab', notebook: 'Скачать ноутбук', dataset: 'Исходные данные IBM',
+      colab: 'Открыть в Colab', notebook: 'Скачать ноутбук', dataset: 'Исходные данные IBM', repo: 'Код на GitHub',
     },
   },
 
