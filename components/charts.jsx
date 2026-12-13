@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, useInView } from 'motion/react';
 import { EASE, FadeIn, GrowBar, useRevealDelay } from './motion';
 
 export function useWidth() {
@@ -121,6 +121,9 @@ export function LineChart({
 }) {
   const [ref, width] = useWidth();
   const delay = useRevealDelay();
+  // линии рисуются по своей видимости: svg появляется только после замера ширины,
+  // а к этому времени родительский блок мог уже проявиться и не передаст команду новым линиям
+  const inView = useInView(ref, { once: true, amount: 0.3 });
   const m = { l: 48, r: 16, t: 14, b: 44 };
   const W = Math.max(0, width - m.l - m.r);
   const H = height - m.t - m.b;
@@ -171,6 +174,7 @@ export function LineChart({
               )}
             </g>
           )}
+          <motion.g initial="hidden" animate={inView ? 'show' : 'hidden'}>
           {series.map((s, i) => (
             <g key={s.id} className={s.hidden ? 'is-hidden' : undefined}>
               {s.points.length > 1 && !s.dotsOnly && (
@@ -199,6 +203,7 @@ export function LineChart({
               ))}
             </g>
           ))}
+          </motion.g>
           {marker && (
             <g className="marker" style={{ transform: `translateX(${sx(marker.x)}px)` }}>
               <line x1={0} x2={0} y1={m.t} y2={m.t + H} />
