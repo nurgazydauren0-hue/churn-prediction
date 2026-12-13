@@ -42,6 +42,34 @@ const en = {
   },
 
   overview: {
+    about: {
+      title: 'About the project',
+      topicLabel: 'Topic',
+      topic: 'Predicting telecom customer churn with machine learning',
+      goal: 'We want to show how customer data can tell in advance that someone is about to leave, and explain why. We trained and compared four models, picked the most interpretable one and built it into this site. Here you can explore the data, compare the models, move the decision threshold and get a forecast for any customer.',
+      routeTitle: 'What we show',
+      route: {
+        data: 'The data and how it was cleaned',
+        analysis: 'What drives churn',
+        models: 'Comparing four models',
+        threshold: 'Choosing the threshold and the cost of errors',
+        predict: 'A forecast for one customer',
+      },
+      authorsLabel: 'Authors',
+      authors: ['Nurgazy Dauren', 'Yedil Amina'],
+      facts: {
+        university: 'University',
+        group: 'Group',
+        course: 'Course',
+        supervisor: 'Instructor',
+      },
+      values: {
+        university: 'Astana International University',
+        group: 'VTiPO-24A',
+        course: 'Machine Learning',
+        supervisor: 'L.Z. Zholshiyeva',
+      },
+    },
     title: 'Overview',
     lead: '{clients} of a telecom operator. The model estimates who is going to leave and why.',
     kpi: {

@@ -466,6 +466,30 @@ button:disabled { cursor: not-allowed; }
 
 .notfound { display: grid; gap: 14px; justify-items: start; padding-top: 10vh; }
 
+
+/* ================= о проекте ================= */
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; margin-top: 14px; }
+.about-label { display: block; color: var(--muted); font-size: 12.5px; letter-spacing: 0.02em; }
+.about-topic { margin-top: 4px; font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; max-width: 34ch; }
+.about-goal { margin: 10px 0 20px; color: var(--ink-2); font-size: 14.5px; line-height: 1.6; max-width: 64ch; }
+.about-route { list-style: none; margin: 6px 0 0; padding: 0; }
+.about-route li + li { border-top: 1px solid var(--line); }
+.about-route a {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: baseline; gap: 10px;
+  padding: 9px 0; color: var(--ink-2); font-size: 14px; text-decoration: none;
+}
+.about-route a .num { color: var(--risk); font-size: 12.5px; font-weight: 600; }
+.about-route a:hover span:nth-child(2) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.about-page { color: var(--muted); font-size: 12.5px; }
+.about-side { padding-left: 32px; border-left: 1px solid var(--line); }
+.about-authors { list-style: none; margin: 6px 0 14px; padding: 0; display: grid; gap: 2px; }
+.about-authors li { font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; }
+.about .stack-list div { grid-template-columns: 112px minmax(0, 1fr); }
+@media (max-width: 960px) {
+  .about-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .about-side { padding-left: 0; border-left: 0; padding-top: 18px; border-top: 1px solid var(--line); }
+}
+
 /* ================= адаптив ================= */
 @media (max-width: 1180px) {
   .overview-panels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "contract tenure" "risk risk"; }
