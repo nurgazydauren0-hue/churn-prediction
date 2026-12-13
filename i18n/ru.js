@@ -2,7 +2,7 @@ const ru = {
   meta: { title: 'Прогноз оттока клиентов' },
   brand: { name: 'Отток клиентов', sub: 'Telco Customer Churn' },
   nav: {
-    label: 'Разделы', skip: 'К содержимому',
+    label: 'Разделы', skip: 'К содержимому', hide: 'Скрыть боковую панель', show: 'Показать боковую панель',
     overview: 'Обзор', data: 'Данные', analysis: 'Анализ', models: 'Модели',
     threshold: 'Порог', predict: 'Прогноз', conclusions: 'Выводы',
   },
@@ -71,7 +71,7 @@ const ru = {
       },
     },
     title: 'Обзор',
-    lead: '{clients} телеком-оператора. Модель оценивает, кто из них уйдёт и почему.',
+    lead: 'Коротко о проекте и главные цифры.',
     kpi: {
       clients: 'Клиентов в данных', clientsNote: '19 признаков о каждом',
       churned: 'Ушли',

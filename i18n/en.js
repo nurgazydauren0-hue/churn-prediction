@@ -2,7 +2,7 @@ const en = {
   meta: { title: 'Customer churn prediction' },
   brand: { name: 'Customer churn', sub: 'Telco Customer Churn' },
   nav: {
-    label: 'Sections', skip: 'Skip to content',
+    label: 'Sections', skip: 'Skip to content', hide: 'Hide sidebar', show: 'Show sidebar',
     overview: 'Overview', data: 'Data', analysis: 'Analysis', models: 'Models',
     threshold: 'Threshold', predict: 'Prediction', conclusions: 'Conclusions',
   },
@@ -71,7 +71,7 @@ const en = {
       },
     },
     title: 'Overview',
-    lead: '{clients} of a telecom operator. The model estimates who is going to leave and why.',
+    lead: 'The project in brief and the key numbers.',
     kpi: {
       clients: 'Customers in the data', clientsNote: '19 features for each',
       churned: 'Left',
